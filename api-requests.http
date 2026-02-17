@@ -1,0 +1,41 @@
+@baseUrl = http://localhost:3000/api/inventario
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Listar Productos (Paginación y Búsqueda)
+GET {{baseUrl}}/productos?limit=5&offset=0&search=Laptop
+
+### Obtener Producto por ID
+# @name createProduct
+POST {{baseUrl}}/productos
+Content-Type: application/json
+
+{
+    "nombre": "Teclado Mecánico RGB",
+    "descripcion": "Teclado para gaming",
+    "precio": 45.5,
+    "stock": 100,
+    "activo": true
+}
+
+### Guardar ID del producto creado
+@productId = {{createProduct.response.body.data.id}}
+
+### Obtener Detalle del Producto
+GET {{baseUrl}}/productos/{{productId}}
+
+### Actualizar Producto
+PUT {{baseUrl}}/productos/{{productId}}
+Content-Type: application/json
+
+{
+    "stock": 95,
+    "activo": true
+}
+
+### Eliminar Producto
+DELETE {{baseUrl}}/productos/{{productId}}
+
+### Listar Usuarios (Original)
+GET {{baseUrl}}/users

@@ -1,0 +1,163 @@
+Caso 1: Sistema de Gestión de Inventario
+Sistema de administración de productos que implementa un CRUD completo con arquitectura por capas y consumo desde un frontend moderno.
+
+Descripción
+Este caso de desarrollo presenta la implementación de un sistema fundamental de gestión de inventario que demuestra:
+
+Arquitectura de Software: Implementación limpia de capas (Controller, Service, Repository).
+Diseño de API REST: Creación de endpoints estandarizados y manejo de códigos HTTP.
+Persistencia de Datos: Modelado de bases de datos relacionales y uso de ORM.
+Validación de Datos: Sanitización y validación de entradas en servidor.
+Frontend Interactivo: Gestión de estado, formularios controlados y feedback al usuario.
+Paginación y Filtrado: Técnicas eficientes para manejo de listados de datos.
+Stack Tecnológico
+Backend: Node.js 20+, Express.js, Prisma
+Frontend: Next.js 14+, TailwindCSS
+Database: MySQL 8.0 o PostgreSQL 15
+Documentación
+Visión General
+Descripción completa del sistema, stack tecnológico detallado, diagramas y criterios de evaluación.
+
+Backend
+Especificaciones de la API REST, estructura de capas, validaciones y modelo de datos.
+
+Frontend
+Diseño de vistas, componentes de interfaz, formularios y lógica de consumo de API.
+
+Infraestructura
+Configuración local con Docker, base de datos y scripts de inicialización.
+
+Objetivos de Aprendizaje
+Al completar este caso, el desarrollador debe demostrar:
+
+Estructuración de Proyectos: Organización lógica de carpetas y archivos en backend y frontend.
+Separación de Responsabilidades: Distinción clara entre lógica de negocio, acceso a datos y presentación.
+Manejo de Errores: Implementación de respuestas de error consistentes y manejo de excepciones.
+Integración Backend-Frontend: Comunicación efectiva entre cliente y servidor mediante API REST.
+Calidad de Código: Escritura de código limpio, legible y mantenible.
+Nivel de Dificultad
+Inicial / Básico
+
+Tiempo Estimado
+8 - 12 horas
+
+_____________________________________________________________________________
+
+Sistema de Gestión de Inventario
+Descripción General
+Desarrollar un sistema de gestión de inventario que permita a los usuarios administrar productos de manera eficiente. El sistema debe implementar operaciones CRUD (Crear, Leer, Actualizar, Eliminar) completas, incluyendo características avanzadas como paginación y filtrado de resultados. Es fundamental aplicar una arquitectura por capas en el backend para asegurar la escalabilidad y mantenibilidad del código.
+
+Objetivo Principal
+Construir una aplicación fullstack sólida que sirva como base para futuros desarrollos, demostrando el dominio de los fundamentos de la arquitectura REST, la interacción con bases de datos relacionales y la creación de interfaces de usuario reactivas y funcionales.
+
+Stack Tecnológico
+Backend
+Runtime: Node.js 20+
+Framework: Express.js
+ORM: Prisma
+Validación: Zod o Joi
+Logging: Winston o Morgan
+Frontend
+Framework: Next.js 16 (App Router)
+Styling: TailwindCSS
+State Management: React Context o Hooks básicos
+HTTP Client: Axios o Fetch API
+Infraestructura
+Base de Datos: PostgreSQL 15
+Contenedores: Docker (opcional para DB)
+Diagramas del Sistema
+Arquitectura de Solución
+Diagrama de Secuencia
+Criterios de Evaluación
+Arquitectura: Separación estricta entre Controladores, Servicios y Repositorios.
+Funcionalidad: Todas las operaciones CRUD funcionan correctamente. La paginación y los filtros responden adecuadamente.
+Buenas Prácticas: Nombres de variables significativos, código DRY (Don't Repeat Yourself), estructura de archivos coherente.
+Base de Datos: Schema bien definido con tipos de datos correctos y restricciones (constraints) necesarias.
+Experiencia de Usuario: Interfaz limpia, feedback visual en acciones (éxito/error), validación de formularios en tiempo real.
+Documentación: README claro con pasos de instalación y ejecución.
+Entregables
+Código Fuente
+Repositorio Git con estructura clara
+Commits atómicos y descriptivos
+.gitignore apropiado
+Documentación
+README.md principal con instrucciones de despliegue local
+.env.example con las variables de configuración
+Base de Datos
+Schema de Prisma (schema.prisma)
+Script de seed para poblar la base de datos con productos de prueba
+Migraciones generadas
+
+_____________________________________________________________________________
+
+Backend: Gestión de Inventario
+Especificaciones de la API
+Endpoint Base: /api/productos
+
+Debes implementar los siguientes endpoints asegurando validaciones de entrada:
+
+Crear Producto (POST /)
+
+Datos: Nombre, Descripción, Precio, Stock.
+Validaciones: Nombre no vacío, Stock entero positivo.
+Respuesta: 201 Created con el objeto creado.
+Listar Productos (GET /)
+
+Funcionalidad: Debe soportar paginación (limit, offset) y filtrado por nombre (búsqueda parcial).
+Respuesta: 200 OK con lista de objetos y metadatos de paginación.
+Obtener Detalle (GET /:id)
+
+Respuesta: 200 OK con el objeto o 404 Not Found.
+Actualizar Producto (PUT /:id)
+
+Respuesta: 200 OK con el objeto actualizado.
+Eliminar Producto (DELETE /:id)
+
+Respuesta: 200 OK (o 204 No Content).
+Requisito: Manejo adecuado de códigos HTTP (400 Bad Request, 404 Not Found, 500 Internal Server Error).
+
+_________________________________________________________________________________
+
+Frontend: Gestión de Inventario
+Especificaciones de la Interfaz
+Vistas:
+
+Lista de Productos: Tabla con datos, barra de búsqueda y controles de paginación (preferiblemente por URL parameters).
+Formulario: Vista para crear y editar productos.
+Interacción:
+
+Consumo de la API mediante servicios tipados.
+Validación de formularios en el cliente antes de enviar request.
+Feedback visual al usuario (loading states, mensajes de éxito/error).
+
+_________________________________________________________________________________
+
+Infraestructura: Gestión de Inventario
+Entorno Local
+Para el desarrollo de este caso, necesitarás configurar los siguientes servicios utilizando Docker y Docker Compose.
+
+Base de Datos
+Servicio: MySQL 8.0 o PostgreSQL 15.
+Puerto expuesto: 3306 (MySQL) o 5432 (PostgreSQL).
+Persistencia: Volumen para datos (mysql_data o postgres_data).
+
+version: "3.8"
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: inventory_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
+Variables de Entorno
+Configura tu archivo .env en el backend:
+
+
+DATABASE_URL="mysql://root:root@localhost:3306/inventory_db"
+PORT=3000

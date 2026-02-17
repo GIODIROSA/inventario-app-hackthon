@@ -1,0 +1,56 @@
+/**
+ * @fileoverview Controlador para el módulo de productos
+ */
+
+import { Request, Response } from 'express';
+import { productService } from '@services/product.service.js';
+import { CreateProductDTO, UpdateProductDTO } from '@interfaces/product/product.types.js';
+
+class ProductController {
+    getAllProducts = async (req: Request, res: Response) => {
+        const { limit, offset, search } = req.query;
+        const result = await productService.getAllProducts({
+            limit: limit ? Number(limit) : undefined,
+            offset: offset ? Number(offset) : undefined,
+            search: search as string
+        });
+
+        return res.status(200).json({
+            success: true,
+            data: result.products,
+            pagination: {
+                total: result.total,
+                limit: limit ? Number(limit) : 10,
+                offset: offset ? Number(offset) : 0
+            },
+            message: 'Productos obtenidos exitosamente'
+        });
+    };
+
+    getProductById = async (req: Request, res: Response) => {
+        const { id } = req.params;
+        const product = await productService.getProductById(id);
+        return res.status(200).json({ success: true, data: product });
+    };
+
+    createProduct = async (req: Request, res: Response) => {
+        const data: CreateProductDTO = req.body;
+        const product = await productService.createProduct(data);
+        return res.status(201).json({ success: true, data: product, message: 'Producto creado' });
+    };
+
+    updateProduct = async (req: Request, res: Response) => {
+        const { id } = req.params;
+        const data: UpdateProductDTO = req.body;
+        const product = await productService.updateProduct(id, data);
+        return res.status(200).json({ success: true, data: product, message: 'Producto actualizado' });
+    };
+
+    deleteProduct = async (req: Request, res: Response) => {
+        const { id } = req.params;
+        await productService.deleteProduct(id);
+        return res.status(200).json({ success: true, message: 'Producto eliminado' });
+    };
+}
+
+export const productController = new ProductController();
