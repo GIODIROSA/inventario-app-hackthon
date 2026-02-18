@@ -21,11 +21,8 @@
 // ==========================================
 
 // Cargar variables de entorno antes que cualquier otro módulo
-console.log('--- DEBUG: server.ts started ---');
 import dotenv from 'dotenv';
-console.log('--- DEBUG: dotenv starting ---');
 dotenv.config();
-console.log('--- DEBUG: dotenv config done ---');
 
 // ==========================================
 // IMPORTACIONES

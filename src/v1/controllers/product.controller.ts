@@ -5,6 +5,7 @@
 import { Request, Response } from 'express';
 import { productService } from '@services/product.service.js';
 import { CreateProductDTO, UpdateProductDTO } from '@interfaces/product/product.types.js';
+import { ENV } from '@config/constants.js';
 
 class ProductController {
     getAllProducts = async (req: Request, res: Response) => {
@@ -43,7 +44,20 @@ class ProductController {
         const { id } = req.params;
         const data: UpdateProductDTO = req.body;
         const product = await productService.updateProduct(id, data);
-        return res.status(200).json({ success: true, data: product, message: 'Producto actualizado' });
+
+        // Lógica de advertencia proactiva
+        const threshold = ENV.STOCK_THRESHOLD;
+        let warning = undefined;
+        if (product.stock <= threshold) {
+            warning = `¡Advertencia! El stock de "${product.nombre}" es bajo (${product.stock} unidades). Umbral: ${threshold}.`;
+        }
+
+        return res.status(200).json({
+            success: true,
+            data: product,
+            message: 'Producto actualizado',
+            ...(warning && { warning })
+        });
     };
 
     deleteProduct = async (req: Request, res: Response) => {
