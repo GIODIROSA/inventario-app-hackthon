@@ -43,4 +43,10 @@ router.put('/:id', productIdValidation, updateProductValidation, validate, produ
  */
 router.delete('/:id', productIdValidation, validate, productController.deleteProduct);
 
+/**
+ * @route GET /api/productos/alertas/bajo-stock
+ * @description Listar productos con bajo stock
+ */
+router.get('/alertas/bajo-stock', productController.getLowStockAlerts);
+
 export default router;

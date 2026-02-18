@@ -51,6 +51,17 @@ class ProductController {
         await productService.deleteProduct(id);
         return res.status(200).json({ success: true, message: 'Producto eliminado' });
     };
+
+    getLowStockAlerts = async (_req: Request, res: Response) => {
+        const products = await productService.getLowStockProducts();
+        return res.status(200).json({
+            success: true,
+            data: products,
+            message: products.length > 0
+                ? `Se encontraron ${products.length} productos con bajo stock`
+                : 'No hay productos con bajo stock'
+        });
+    };
 }
 
 export const productController = new ProductController();

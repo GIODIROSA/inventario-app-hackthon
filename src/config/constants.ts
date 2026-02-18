@@ -138,6 +138,7 @@ export const ENV = {
   DB_PASSWORD: requireEnv('DB_PASSWORD'),
   DB_NAME: requireEnv('DB_NAME'),
   DB_PORT: Number(requireEnv('DB_PORT')),
+  STOCK_THRESHOLD: Number(process.env.STOCK_THRESHOLD || 5),
   RUN_SEED: requireEnv('RUN_SEED') === 'true',
   PRISMA_LOG_LEVEL: requireEnv('PRISMA_LOG_LEVEL'),
 

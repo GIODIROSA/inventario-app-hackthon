@@ -3,6 +3,7 @@
  */
 
 import { ConflictError, NotFoundError } from '@config/custom-error.js';
+import { ENV } from '@config/constants.js';
 import prisma from '@config/db/prisma.js';
 import Logger from '@config/logger.js';
 import {
@@ -126,6 +127,33 @@ class ProductService {
             logger.error('Error al eliminar producto', {
                 action: 'deleteProduct',
                 id,
+                error: error instanceof Error ? error.message : String(error)
+            });
+            throw error;
+        }
+    }
+
+    /**
+     * Obtiene productos con stock bajo el umbral configurado
+     */
+    async getLowStockProducts(): Promise<ProductDTO[]> {
+        const threshold = ENV.STOCK_THRESHOLD;
+        try {
+            logger.debug(`Buscando productos con stock <= ${threshold}`);
+            const products = await prisma.product.findMany({
+                where: {
+                    stock: {
+                        lte: threshold
+                    }
+                },
+                orderBy: { stock: 'asc' }
+            });
+
+            return products.map((p: Product) => this.toProductDTO(p));
+        } catch (error) {
+            logger.error('Error al obtener productos con bajo stock', {
+                action: 'getLowStockProducts',
+                threshold,
                 error: error instanceof Error ? error.message : String(error)
             });
             throw error;
